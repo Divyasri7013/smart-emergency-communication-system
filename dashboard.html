@@ -1,0 +1,350 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ user.profile.theme|default:'dark' }}">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SafeNet – Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{% static 'safenet/css/style.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+    <div class="orb1"></div>
+    <div class="orb2"></div>
+
+    <!-- USER DASHBOARD -->
+    <div id="screen-user" class="screen active">
+        <div class="dashboard">
+            <!-- SIDEBAR -->
+            <div class="sidebar" id="user-sidebar">
+                <div class="sidebar-logo">
+                    <div class="nav-logo-icon">🚨</div>
+                    <span class="syne" style="font-size:16px;font-weight:700">Safe<span style="color:var(--red)">Net</span></span>
+                </div>
+                <button class="sidebar-link active" onclick="showPage('u-dashboard',this)"><span>🏠</span><span>Dashboard</span></button>
+                <button class="sidebar-link" onclick="showPage('u-alerts',this)"><span>🚨</span><span>Emergency Alerts</span></button>
+                <button class="sidebar-link" onclick="showPage('u-map',this)"><span>🗺️</span><span>Map</span></button>
+                <button class="sidebar-link" onclick="showPage('u-profile',this)"><span>👤</span><span>Profile</span></button>
+                <button class="sidebar-link" onclick="showPage('u-settings',this)"><span>⚙️</span><span>Settings</span></button>
+                <div class="sidebar-bottom">
+                    <div class="sidebar-user">
+                        <div class="sidebar-avatar" id="sidebar-avatar-user">{{ user.first_name|slice:":2"|upper }}</div>
+                        <div>
+                            <p style="font-size:12px;font-weight:500" id="sidebar-name-user">{{ user.first_name }}</p>
+                            <p style="font-size:10px;color:var(--dim)">User</p>
+                        </div>
+                    </div>
+                    <button class="sidebar-link" onclick="doLogout()" style="color:#ff8899"><span>🚪</span><span>Logout</span></button>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content" id="user-main">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px">
+                    <div>
+                        <h1 class="page-title" id="user-page-title">Welcome, {{ user.first_name }} 👋</h1>
+                        <p class="page-sub" id="user-date"></p>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                        <button class="btn-primary" style="font-size:13px;padding:10px 18px" onclick="openModal()">+ New Alert</button>
+                    </div>
+                </div>
+                
+
+    
+                <!-- DASHBOARD PAGE -->
+                <div id="u-dashboard" class="page active">
+                    <div class="stat-grid">
+                        <div class="stat-card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:22px">🚨</span></div><p class="syne" style="font-size:28px;font-weight:700;color:var(--red)" id="stat-total">{{ total_alerts }}</p><p style="font-size:12px;color:var(--dim)">Total Alerts</p></div>
+                        <div class="stat-card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:22px">⏳</span></div><p class="syne" style="font-size:28px;font-weight:700;color:var(--amber)" id="stat-pending">{{ pending_alerts }}</p><p style="font-size:12px;color:var(--dim)">Pending</p></div>
+                        <div class="stat-card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:22px">⚡</span></div><p class="syne" style="font-size:28px;font-weight:700;color:var(--blue)" id="stat-progress">{{ progress_alerts }}</p><p style="font-size:12px;color:var(--dim)">In Progress</p></div>
+                        <div class="stat-card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:22px">✅</span></div><p class="syne" style="font-size:28px;font-weight:700;color:var(--green)" id="stat-resolved">{{ resolved_alerts }}</p><p style="font-size:12px;color:var(--dim)">Resolved</p></div>
+                    </div>
+
+                    <div class="two-col" style="margin-bottom:20px">
+                        <div class="glass" style="border-radius:16px;padding:20px">
+                            <div class="section-header"><span class="section-title">Recent Alerts</span></div>
+                            <div id="recent-alerts-list">
+                                {% if alerts %}
+                                    {% for alert in alerts|slice:":3" %}
+                                    <div class="alert-card">
+                                        <span class="ac-icon">
+                                            {% if alert.category == 'accident' %}🚗
+                                            {% elif alert.category == 'fire' %}🔥
+                                            {% elif alert.category == 'medical' %}🏥
+                                            {% elif alert.category == 'women_safety' %}🛡️
+                                            {% elif alert.category == 'flood' %}🌊
+                                            {% elif alert.category == 'earthquake' %}⚡
+                                            {% else %}⚠️{% endif %}
+                                        </span>
+                                        <div class="ac-body">
+                                            <p style="font-size:13px;font-weight:500;margin-bottom:2px">{{ alert.get_category_display }}</p>
+                                            <p style="font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ alert.message }}</p>
+                                            <div class="ac-meta">
+                                                <span class="badge badge-{{ alert.status }}">{{ alert.get_status_display }}</span>
+                                                {% if alert.severity %}<span class="badge badge-{{ alert.severity }}">{{ alert.get_severity_display }}</span>{% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p style="font-size:13px;color:var(--dim);padding:20px 0">No alerts yet. Tap "+ New Alert" to report one.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="glass" style="border-radius:16px;padding:20px">
+                            <div class="section-header"><span class="section-title">Notifications</span></div>
+                            <div id="notif-list">
+                                {% if notifications %}
+                                    {% for notif in notifications|slice:":4" %}
+                                    <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.03)">
+                                        {% if notif.is_read %}
+                                            <div class="notif-dot" style="background:var(--dim)"></div>
+                                        {% else %}
+                                            <div class="notif-dot" style="background:var(--red)"></div>
+                                        {% endif %}
+                                        <div>
+                                            <p style="font-size:12px;font-weight:500;margin-bottom:2px">{{ notif.title }}</p>
+                                            <p style="font-size:11px;color:var(--dim)">{{ notif.message }}</p>
+                                            <p style="font-size:10px;color:var(--dim);margin-top:3px">{{ notif.created_at|date:"d M, H:i" }}</p>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p style="font-size:13px;color:var(--dim)">No notifications.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALERTS PAGE -->
+                <div id="u-alerts" class="page">
+                    <div class="filter-tabs">
+                        <button class="btn-ghost filter-tab active-tab" onclick="filterAlerts('all',this)">All</button>
+                        <button class="btn-ghost filter-tab" onclick="filterAlerts('pending',this)">Pending</button>
+                        <button class="btn-ghost filter-tab" onclick="filterAlerts('in_progress',this)">In Progress</button>
+                        <button class="btn-ghost filter-tab" onclick="filterAlerts('resolved',this)">Resolved</button>
+                    </div>
+                    <div class="glass" style="border-radius:16px;padding:20px;overflow:auto">
+                        <div class="section-header"><span class="section-title">All Emergency Alerts</span></div>
+                        {% if alerts %}
+                        <table class="data-table" style="width:100%">
+                            <thead>
+                                <tr><th>Category</th><th>Message</th><th>Status</th><th>Severity</th><th>Date</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for alert in alerts %}
+                                <tr data-status="{{ alert.status }}">
+                                    <td>{{ alert.get_category_display }}</td>
+                                    <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ alert.message }}</td>
+                                    <td><span class="badge badge-{{ alert.status }}">{{ alert.get_status_display }}</span></td>
+                                    <td><span class="badge badge-{{ alert.severity }}">{{ alert.get_severity_display }}</span></td>
+                                    <td>{{ alert.created_at|date:"d M, H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                        <p style="text-align:center;color:var(--dim);padding:40px 0">No alerts yet. Create your first alert!</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- MAP PAGE -->
+                <div id="u-map" class="page">
+                    <div class="glass" style="border-radius:16px;padding:20px">
+                        <div class="section-header">
+                            <span class="section-title">My Alert Map</span>
+                            <button class="btn-ghost btn-sm" type="button" onclick="centerOnMyLocation()">📍 Center on me</button>
+                        </div>
+                        <div id="map-legend" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:11px;color:var(--dim)">
+                            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#E8304A;margin-right:5px"></span>Critical</span>
+                            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF6B35;margin-right:5px"></span>High</span>
+                            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F59E0B;margin-right:5px"></span>Medium</span>
+                            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10B981;margin-right:5px"></span>Low</span>
+                        </div>
+                        <div id="user-map-full" style="height:460px;border-radius:12px;background:rgba(255,255,255,0.03)"></div>
+                    </div>
+                </div>
+
+                <!-- PROFILE PAGE -->
+                <div id="u-profile" class="page">
+                    <div class="profile-layout">
+                        <div class="glass" style="border-radius:16px">
+                            <div class="profile-card">
+                                <div class="avatar-lg" id="profile-avatar">{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</div>
+                                <h3 class="syne" style="font-size:18px;font-weight:700">{{ user.first_name }} {{ user.last_name }}</h3>
+                                <p style="font-size:13px;color:var(--dim)">{{ user.email }}</p>
+                                <span class="badge badge-user">User</span>
+                                <p style="font-size:12px;color:var(--dim)">Joined {{ user.profile.created_at|date:"M Y" }}</p>
+                            </div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:16px">
+                            <div class="glass" style="border-radius:16px;padding:20px">
+                                <div class="section-title" style="margin-bottom:16px">Profile Information</div>
+                                <div style="display:flex;flex-direction:column;gap:12px">
+                                    <div>
+                                        <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">FIRST NAME</label>
+                                        <input class="inp" id="first-name" type="text" value="{{ user.first_name }}"/>
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">LAST NAME</label>
+                                        <input class="inp" id="last-name" type="text" value="{{ user.last_name }}"/>
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">EMAIL</label>
+                                        <input class="inp" id="email" type="email" value="{{ user.email }}"/>
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">PHONE</label>
+                                        <input class="inp" id="phone" type="tel" value="{{ user.profile.phone }}"/>
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">LOCATION</label>
+                                        <input class="inp" id="location" type="text" value="{{ user.profile.location }}"/>
+                                    </div>
+                                    <button class="btn-primary" style="padding:10px;margin-top:8px" onclick="updateProfile()">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS PAGE -->
+                <div id="u-settings" class="page">
+                    <div style="max-width:600px">
+                        <div class="glass" style="border-radius:16px;padding:24px;margin-bottom:16px">
+                            <div class="section-title" style="margin-bottom:20px">Change Password</div>
+                            <div style="display:flex;flex-direction:column;gap:12px">
+                                <div>
+                                    <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">CURRENT PASSWORD</label>
+                                    <input class="inp" id="old-password" type="password" placeholder="••••••••"/>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">NEW PASSWORD</label>
+                                    <input class="inp" id="new-password" type="password" placeholder="••••••••"/>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px;color:var(--dim);display:block;margin-bottom:4px">CONFIRM PASSWORD</label>
+                                    <input class="inp" id="confirm-password" type="password" placeholder="••••••••"/>
+                                </div>
+                                <button class="btn-primary" style="padding:10px" onclick="changePassword()">Change Password</button>
+                            </div>
+                        </div>
+
+                        <div class="glass" style="border-radius:16px;padding:24px">
+                            <div class="section-title" style="margin-bottom:20px">Theme Settings</div>
+                            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+                                <button class="btn-ghost theme-btn" data-theme="dark" onclick="updateTheme('dark')" style="padding:12px;text-align:center">🌙 Dark</button>
+                                <button class="btn-ghost theme-btn" data-theme="light" onclick="updateTheme('light')" style="padding:12px;text-align:center">☀️ Light</button>
+                                <button class="btn-ghost theme-btn" data-theme="blue" onclick="updateTheme('blue')" style="padding:12px;text-align:center">🔵 Blue</button>
+                                <button class="btn-ghost theme-btn" data-theme="red" onclick="updateTheme('red')" style="padding:12px;text-align:center">🔴 Red</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW ALERT MODAL -->
+    <div id="alert-modal" class="modal-overlay" style="display:none" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                <h3 class="syne" style="font-size:18px;font-weight:700">🚨 Report Emergency</h3>
+                <button onclick="closeModal()" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:20px;line-height:1" type="button">✕</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">EMERGENCY CATEGORY</label>
+                    <select class="inp" id="new-cat">
+                        <option value="">Select category...</option>
+                        <option value="accident">Accident</option>
+                        <option value="fire">Fire</option>
+                        <option value="medical">Medical Emergency</option>
+                        <option value="women_safety">Women Safety</option>
+                        <option value="flood">Flood</option>
+                        <option value="earthquake">Earthquake</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">SEVERITY LEVEL</label>
+                    <select class="inp" id="new-severity">
+                        <option value="">Select severity...</option>
+                        <option value="low">🟢 Low</option>
+                        <option value="medium">🟡 Medium</option>
+                        <option value="high">🟠 High</option>
+                        <option value="critical">🔴 Critical</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">DESCRIPTION</label>
+                    <textarea class="inp" id="new-msg" placeholder="Describe the emergency situation..."></textarea>
+                </div>
+
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">CONTACT PHONE</label>
+                    <input class="inp" id="new-phone" type="tel" placeholder="10-digit phone number" maxlength="10"/>
+                </div>
+
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">LOCATION NAME (OPTIONAL)</label>
+                    <input class="inp" id="new-location" placeholder="e.g. MG Road, Bobbili"/>
+                </div>
+
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">LOCATION COORDINATES</label>
+                    <div class="location-row" style="margin-bottom:8px">
+                        <button class="btn-ghost btn-sm" type="button" onclick="getLocation()">📍 Use my location</button>
+                        <span id="location-status"></span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <input class="inp" id="new-lat" placeholder="Latitude (e.g. 17.3850)"/>
+                        <input class="inp" id="new-lng" placeholder="Longitude (e.g. 78.4867)"/>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">PHOTO (OPTIONAL)</label>
+                    <label class="photo-upload-box" for="new-photo">📷 Click to attach a photo</label>
+                    <input type="file" id="new-photo" accept="image/*" onchange="previewPhoto(this)" style="display:none"/>
+                    <img id="photo-preview" class="photo-preview-img" alt="Photo preview"/>
+                </div>
+
+                <button class="btn-primary" style="padding:14px;font-size:15px" onclick="submitAlert()">Submit Emergency Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" style="display:none"></div>
+
+    <!-- Alert location data for the map (rendered by Django, read by script.js) -->
+    <script id="alerts-geo-data" type="application/json">
+        [
+            {% for alert in alerts %}
+            {
+                "id": {{ alert.id }},
+                "category": "{{ alert.category }}",
+                "severity": "{{ alert.severity|default:'medium' }}",
+                "status": "{{ alert.status }}",
+                "message": "{{ alert.message|escapejs }}",
+                "lat": {{ alert.latitude|default:"null" }},
+                "lng": {{ alert.longitude|default:"null" }},
+                "created_at": "{{ alert.created_at|date:'d M, H:i' }}"
+            }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ]
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'safenet/js/script.js' %}"></script>
+</body>
+</html>

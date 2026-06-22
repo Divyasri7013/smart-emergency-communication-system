@@ -1,0 +1,276 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SafeNet – Emergency Communication System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{% static 'safenet/css/style.css' %}">
+</head>
+<body>
+<div class="orb1"></div>
+<div class="orb2"></div>
+
+<!-- ==================== LANDING ==================== -->
+<div id="screen-landing" class="screen active grid-bg">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="showScreen('landing')">
+        <div class="nav-logo-icon">🚨</div>
+        <span class="syne" style="font-size:20px;font-weight:700">Safe<span style="color:var(--red)">Net</span></span>
+      </div>
+      <div class="nav-links">
+        <button class="nav-link" data-scroll="hero">Home</button>
+        <button class="nav-link" data-scroll="features-section">Features</button>
+        <button class="nav-link" data-scroll="contact-section">About</button>
+        <button class="nav-link" data-scroll="contact-section">Contact</button>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleSiteTheme()" type="button" title="Toggle dark/light mode">🌙</button>
+        <button class="btn-ghost" onclick="showScreen('login')">Login</button>
+        <button class="btn-primary" onclick="showScreen('register')">Register</button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;animation:blink 1.5s infinite"></span>
+        LIVE EMERGENCY MONITORING
+      </div>
+      <h1 class="syne" id="hero-typed" data-plain="Protecting Communities Through " data-grad="Smart Emergency" data-tail=" Response">Protecting Communities Through <span class="hero-grad">Smart Emergency</span> Response</h1>
+      <p>A production-grade emergency communication platform for governments, hospitals, and disaster management authorities — works offline, syncs instantly.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" style="font-size:15px;padding:14px 28px" onclick="showScreen('register')">🚨 Report Emergency</button>
+        <button class="btn-ghost" style="font-size:15px;padding:14px 28px" onclick="scrollToSection('features-section')">Learn More →</button>
+      </div>
+    </div>
+    <div class="hero-illo-wrap" aria-hidden="true">
+      <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="190" cy="190" r="170" fill="var(--red)" opacity="0.05"/>
+        <circle cx="190" cy="170" r="60" fill="none" stroke="var(--red)" stroke-width="1.5" opacity="0.18"/>
+        <circle cx="190" cy="170" r="95" fill="none" stroke="var(--red)" stroke-width="1.5" opacity="0.10"/>
+        <rect x="130" y="60" width="120" height="230" rx="24" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+        <rect x="142" y="82" width="96" height="186" rx="10" fill="var(--bg)"/>
+        <rect x="172" y="70" width="36" height="5" rx="2.5" fill="var(--border)"/>
+        <circle cx="156" cy="96" r="4" fill="var(--red)"/>
+        <rect x="166" y="93" width="44" height="6" rx="3" fill="var(--dim)" opacity="0.5"/>
+        <rect x="150" y="112" width="76" height="58" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+        <path d="M165 132 L172 144 L158 144 Z" fill="var(--amber)"/>
+        <rect x="163" y="136" width="2.4" height="6" fill="#fff"/>
+        <circle cx="164.2" cy="144.5" r="1.3" fill="#fff"/>
+        <rect x="180" y="130" width="38" height="5" rx="2.5" fill="var(--text)" opacity="0.55"/>
+        <rect x="180" y="140" width="30" height="4" rx="2" fill="var(--dim)" opacity="0.6"/>
+        <rect x="158" y="154" width="60" height="9" rx="4.5" fill="var(--red)" opacity="0.12"/>
+        <rect x="162" y="157" width="28" height="3" rx="1.5" fill="var(--red)" opacity="0.7"/>
+        <rect x="150" y="180" width="76" height="14" rx="7" fill="var(--border)" opacity="0.6"/>
+        <rect x="150" y="200" width="76" height="14" rx="7" fill="var(--border)" opacity="0.4"/>
+        <rect x="150" y="220" width="76" height="14" rx="7" fill="var(--border)" opacity="0.25"/>
+        <g transform="translate(258,150)">
+          <path d="M0 0 C-15 0 -27 11 -27 26 C-27 46 0 70 0 70 S27 46 27 26 C27 11 15 0 0 0 Z" fill="var(--blue)"/>
+          <circle cx="0" cy="26" r="9" fill="#fff"/>
+        </g>
+        <g transform="translate(70,205)">
+          <circle cx="0" cy="0" r="22" fill="var(--green)" opacity="0.14"/>
+          <circle cx="0" cy="-4" r="8" fill="var(--green)"/>
+          <path d="M-12 16 C-12 4 -4 -2 0 -2 C4 -2 12 4 12 16 Z" fill="var(--green)"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div style="font-size:28px;margin-bottom:6px">🚨</div>
+        <div class="syne" style="font-size:28px;font-weight:700;color:var(--red)">12,847</div>
+        <div style="font-size:13px;color:var(--dim)">Total Alerts</div>
+      </div>
+      <div class="stat-item">
+        <div style="font-size:28px;margin-bottom:6px">⚡</div>
+        <div class="syne" style="font-size:28px;font-weight:700;color:var(--orange)">23</div>
+        <div style="font-size:13px;color:var(--dim)">Active Emergencies</div>
+      </div>
+      <div class="stat-item">
+        <div style="font-size:28px;margin-bottom:6px">👥</div>
+        <div class="syne" style="font-size:28px;font-weight:700;color:var(--blue)">4,291</div>
+        <div style="font-size:13px;color:var(--dim)">Registered Users</div>
+      </div>
+      <div class="stat-item">
+        <div style="font-size:28px;margin-bottom:6px">🛡️</div>
+        <div class="syne" style="font-size:28px;font-weight:700;color:var(--green)">156</div>
+        <div style="font-size:13px;color:var(--dim)">Response Teams</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features-section" class="features-section">
+    <div style="text-align:center;margin-bottom:52px">
+      <div style="font-size:12px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">CAPABILITIES</div>
+      <h2 class="syne" style="font-size:34px;font-weight:700">Everything You Need</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div style="font-size:28px;margin-bottom:14px">📡</div><div class="syne" style="font-size:16px;font-weight:600;margin-bottom:8px">Offline First</div><div style="font-size:13px;color:var(--muted);line-height:1.6">Works without internet. Syncs when connection restores automatically.</div></div>
+      <div class="feature-card"><div style="font-size:28px;margin-bottom:14px">🗺️</div><div class="syne" style="font-size:16px;font-weight:600;margin-bottom:8px">Live Map</div><div style="font-size:13px;color:var(--muted);line-height:1.6">Real-time alert visualization with color-coded severity markers.</div></div>
+      <div class="feature-card"><div style="font-size:28px;margin-bottom:14px">🔐</div><div class="syne" style="font-size:16px;font-weight:600;margin-bottom:8px">Role-Based Access</div><div style="font-size:13px;color:var(--muted);line-height:1.6">User and Admin roles with strict data isolation per account.</div></div>
+      <div class="feature-card"><div style="font-size:28px;margin-bottom:14px">⚡</div><div class="syne" style="font-size:16px;font-weight:600;margin-bottom:8px">Instant Alerts</div><div style="font-size:13px;color:var(--muted);line-height:1.6">Submit emergencies in seconds with automatic GPS location capture.</div></div>
+      <div class="feature-card"><div style="font-size:28px;margin-bottom:14px">📊</div><div class="syne" style="font-size:16px;font-weight:600;margin-bottom:8px">Analytics</div><div style="font-size:13px;color:var(--muted);line-height:1.6">Comprehensive dashboards for monitoring and response teams.</div></div>
+      <div class="feature-card"><div style="font-size:28px;margin-bottom:14px">🔔</div><div class="syne" style="font-size:16px;font-weight:600;margin-bottom:8px">Notifications</div><div style="font-size:13px;color:var(--muted);line-height:1.6">Real-time status updates pushed to users automatically.</div></div>
+    </div>
+  </section>
+
+  <section id="cta-section" class="cta-section">
+    <div class="cta-box">
+      <h2 class="syne" style="font-size:32px;font-weight:700;margin-bottom:14px">Ready to Protect Your Community?</h2>
+      <p style="font-size:16px;color:var(--muted);margin-bottom:32px">Join thousands of emergency responders using SafeNet daily.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" style="font-size:15px;padding:14px 32px" onclick="showScreen('register')">Get Started Free</button>
+        <button class="btn-ghost" style="font-size:15px;padding:14px 32px" onclick="showScreen('login')">Sign In</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact-section" class="contact-section">
+    <div style="text-align:center;margin-bottom:12px">
+      <div style="font-size:12px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">GET IN TOUCH</div>
+      <h2 class="syne" style="font-size:30px;font-weight:700">We're Here to Help</h2>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">Reach our emergency operations team anytime, day or night.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>24/7 Helpline</h4>
+        <p>+91 1800-123-4567</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Email Support</h4>
+        <p>support@safenet.app</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Operations Center</h4>
+        <p>Hyderabad, Telangana, India</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer grid-bg">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo-icon">🚨</div>
+        <span class="syne" style="font-size:18px;font-weight:700">Safe<span style="color:var(--red)">Net</span></span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Product</h5>
+          <a onclick="scrollToSection('features-section')">Features</a>
+          <a onclick="showScreen('register')">Get Started</a>
+          <a onclick="showScreen('login')">Sign In</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a onclick="scrollToSection('cta-section')">About</a>
+          <a onclick="scrollToSection('contact-section')">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <a onclick="scrollToSection('contact-section')">Help Center</a>
+          <a onclick="scrollToSection('contact-section')">24/7 Helpline</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SafeNet. All rights reserved.</span>
+      <span>Built for faster emergency response.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="screen-login" class="screen grid-bg" style="min-height:100vh;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:440px;position:relative;z-index:1">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="width:52px;height:52px;background:var(--red);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;box-shadow:0 0 30px rgba(232,48,74,.3)">🚨</div>
+      <span class="syne" style="font-size:22px;font-weight:700">Safe<span style="color:var(--red)">Net</span></span>
+    </div>
+    <div class="glass" style="border-radius:20px;padding:32px 28px">
+      <h2 class="syne" style="font-size:22px;font-weight:700;margin-bottom:6px">Welcome back</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:28px">Sign in to your SafeNet account</p>
+      <div id="login-error" style="display:none;background:rgba(232,48,74,.1);border:1px solid rgba(232,48,74,.2);border-radius:10px;padding:10px 14px;margin-bottom:20px;font-size:13px;color:#ff8899"></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div>
+          <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">EMAIL</label>
+          <input class="inp" id="login-email" type="email" placeholder="you@example.com"/>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">PASSWORD</label>
+          <div class="pass-wrap">
+            <input class="inp" id="login-pass" type="password" placeholder="••••••••" style="padding-right:44px"/>
+            <button class="pass-eye" onclick="togglePass('login-pass',this)" type="button">👁️</button>
+          </div>
+        </div>
+        <button class="btn-primary" style="padding:14px;font-size:15px" onclick="doLogin()">Sign In →</button>
+      </div>
+      <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--dim)">Don't have an account? <button onclick="showScreen('register')" style="color:var(--red);background:none;border:none;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif">Register</button></p>
+    </div>
+    <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--dim)">
+      <button onclick="showScreen('landing')" style="color:var(--muted);background:none;border:none;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif">← Back to Home</button>
+    </p>
+  </div>
+</div>
+
+<!-- ==================== REGISTER ==================== -->
+<div id="screen-register" class="screen grid-bg" style="min-height:100vh;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:440px;position:relative;z-index:1">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="width:52px;height:52px;background:var(--red);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;box-shadow:0 0 30px rgba(232,48,74,.3)">🚨</div>
+      <span class="syne" style="font-size:22px;font-weight:700">Safe<span style="color:var(--red)">Net</span></span>
+    </div>
+    <div class="glass" style="border-radius:20px;padding:32px 28px">
+      <h2 class="syne" style="font-size:22px;font-weight:700;margin-bottom:6px">Create account</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:28px">Join the emergency response network</p>
+      <div id="reg-error" style="display:none;background:rgba(232,48,74,.1);border:1px solid rgba(232,48,74,.2);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#ff8899"></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div>
+          <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">FULL NAME</label>
+          <input class="inp" id="reg-name" type="text" placeholder="e.g. Navya Sharma"/>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">EMAIL</label>
+          <input class="inp" id="reg-email" type="email" placeholder="you@example.com"/>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">PASSWORD</label>
+          <div class="pass-wrap">
+            <input class="inp" id="reg-pass" type="password" placeholder="••••••••" oninput="updateStrength(this.value)" style="padding-right:44px"/>
+            <button class="pass-eye" onclick="togglePass('reg-pass',this)" type="button">👁️</button>
+          </div>
+          <div class="str-bars" id="str-bars">
+            <div class="str-bar" id="sb1"></div><div class="str-bar" id="sb2"></div>
+            <div class="str-bar" id="sb3"></div><div class="str-bar" id="sb4"></div>
+          </div>
+          <p id="str-label" style="font-size:11px;color:var(--dim);margin-top:4px"></p>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--dim);margin-bottom:6px;display:block">CONFIRM PASSWORD</label>
+          <input class="inp" id="reg-confirm" type="password" placeholder="••••••••"/>
+        </div>
+        <button class="btn-primary" style="padding:14px;font-size:15px" onclick="doRegister()">Create Account →</button>
+      </div>
+      <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--dim)">Already have an account? <button onclick="showScreen('login')" style="color:var(--red);background:none;border:none;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif">Sign in</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" style="display:none"></div>
+
+<script src="{% static 'safenet/js/script.js' %}"></script>
+</body>
+</html>
